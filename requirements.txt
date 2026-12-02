@@ -3,3 +3,4 @@ google-genai
 pymupdf
 faiss-cpu
 python-dotenv
+numpy
