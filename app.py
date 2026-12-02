@@ -642,7 +642,7 @@ def render_thread(client: genai.Client, allow_web: bool, store: str, pending_key
                   placeholder: str, empty_suggestions: list[str], context: str = "") -> None:
     """A chat thread. Used by the Ask tab and by the follow-up chat under a situation report."""
     for message in st.session_state[store]:
-        with st.chat_message(message["role"], avatar="🙂" if message["role"] == "user" else "✦"):
+        with st.chat_message(message["role"], avatar="🧑" if message["role"] == "user" else "✨"):
             render_message(message)
 
     typed = st.chat_input(placeholder, key=f"input_{store}")
@@ -650,9 +650,9 @@ def render_thread(client: genai.Client, allow_web: bool, store: str, pending_key
     st.session_state[pending_key] = None
     if question:
         st.session_state[store].append({"role": "user", "content": question})
-        with st.chat_message("user", avatar="🙂"):
+        with st.chat_message("user", avatar="🧑"):
             st.markdown(md(question))
-        with st.chat_message("assistant", avatar="✦"):
+        with st.chat_message("assistant", avatar="✨"):
             try:
                 run_agent(client, question, allow_web, store, context)
             except Exception as error:
