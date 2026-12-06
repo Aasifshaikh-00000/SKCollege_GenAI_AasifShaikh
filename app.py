@@ -26,9 +26,9 @@ load_dotenv()
 EMBEDDING_MODEL = "gemini-embedding-001"
 CHAT_MODEL = os.getenv("CHAT_MODEL", "gemini-3.5-flash-lite")
 SEARCH_MODEL = os.getenv("SEARCH_MODEL", "gemini-2.5-flash-lite")
-CHUNK_SIZE = 900
-CHUNK_OVERLAP = 160
-TOP_K = 4
+CHUNK_SIZE = 1100
+CHUNK_OVERLAP = 180
+TOP_K = 3
 WEAK_SCORE = 0.62
 MARKER = "###NEXT"
 NOT_FOUND = "I cannot find the answer to this question in the uploaded document."
